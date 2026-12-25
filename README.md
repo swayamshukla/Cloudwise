@@ -3,9 +3,9 @@
 ## 1. Project Overview
 
 - **Project name:** CloudWise – Intelligent Cloud Decision Platform
-- **Student name:** `[YOUR_FULL_NAME]`
-- **Roll number:** `[YOUR_ROLL_NUMBER]`
-- **Section:** `[YOUR_SECTION]`
+- **Student name:** Swayam Shukla
+- **Roll number:** 2500320101215
+- **Section:** CSE-34
 - **Problem chosen:** Problem 2 – CloudWise
 - **Summary (≤ 15 words):** Rule-based cloud recommender, five-model INR cost comparator, and elasticity simulator with persistent PostgreSQL scenarios.
 
@@ -210,14 +210,14 @@ npm run dev
 
 ## Submission Checklist
 
-- [ ] Roll number filled in README & Vercel `ROLL_NO` env var
-- [ ] Full name & Section filled in README
-- [ ] Problem chosen: `2 – CloudWise`
+- [ ] Roll number set in Vercel `ROLL_NO` env var (filled in README)
+- [x] Full name & Section filled in README
+- [x] Problem chosen: `2 – CloudWise`
 - [ ] Frontend URL live on Vercel Hobby (stays live 7 days post-deadline)
 - [ ] Backend `/health` URL returns `{ roll_no, problem: 2, commit }`
 - [ ] Public GitHub URL pushed with readable commit history
 - [ ] Neon PostgreSQL `DATABASE_URL` configured & `npx prisma db push` executed
 - [ ] 2–3 minute demo video recorded and linked
-- [ ] Architecture diagram (`public/architecture-diagram.png`) included
-- [ ] Cloud services per layer documented
-- [ ] AI tools used & individual work declaration completed
+- [x] Architecture diagram (`public/architecture-diagram.png`) included
+- [x] Cloud services per layer documented
+- [x] AI tools used & individual work declaration completed
