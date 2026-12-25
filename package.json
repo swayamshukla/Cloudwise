@@ -14,6 +14,7 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@neon/env": "^2.1.32",
     "@prisma/client": "^6.19.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
@@ -25,6 +26,7 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
+    "@neon/config": "^1.19.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
