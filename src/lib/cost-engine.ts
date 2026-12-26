@@ -2,6 +2,8 @@ import {
   CLOUD_CONFIG,
   IAAS_VM_LIST,
   calculateRequiredInstances,
+  type ElasticityInstanceTypeId,
+  type VmSizeId,
 } from "@/config/cloud-config";
 import { runElasticitySimulation } from "@/lib/elasticity-engine";
 import { evaluateRecommendations } from "@/lib/recommendation-engine";
@@ -22,6 +24,13 @@ import { HOUR_LABELS } from "@/lib/traffic-templates";
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
+}
+
+function toVmSizeId(id: ElasticityInstanceTypeId): VmSizeId {
+  if (id === "iaas-small" || id === "iaas-medium" || id === "iaas-large") {
+    return id;
+  }
+  throw new Error(`Expected an IaaS VM size id, received "${id}".`);
 }
 
 /**
@@ -85,7 +94,7 @@ export function calculateCostComparison(
       hour,
       label: HOUR_LABELS[hour],
       traffic,
-      vmId: vm.id,
+      vmId: toVmSizeId(vm.id),
       vmName: vm.name,
       instances,
       hourlyRateINR: vm.hourlyRateINR,
@@ -317,7 +326,7 @@ export function calculateCostComparison(
     dataTransferCost,
     hourlyIaasBreakdown,
     reservedSizing: {
-      vmId: reservedPick.vm.id,
+      vmId: toVmSizeId(reservedPick.vm.id),
       vmName: reservedPick.vm.name,
       instanceCount: reservedPick.instances,
       hourlyRateINR: reservedPick.vm.hourlyRateINR,

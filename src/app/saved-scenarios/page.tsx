@@ -55,8 +55,43 @@ export default function SavedScenariosPage() {
   }, []);
 
   useEffect(() => {
-    loadScenarios();
-  }, [loadScenarios]);
+    let cancelled = false;
+    const controller = new AbortController();
+
+    async function fetchInitialScenarios() {
+      try {
+        const res = await fetch("/api/scenarios", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        const json = await res.json();
+        if (cancelled) return;
+        if (!res.ok || !json.success) {
+          setDbError(json.error ?? "Failed to fetch scenarios from Neon PostgreSQL.");
+          setScenarios([]);
+          return;
+        }
+        setDbError(null);
+        setScenarios(json.scenarios ?? []);
+      } catch (err) {
+        if (cancelled || (err instanceof Error && err.name === "AbortError")) {
+          return;
+        }
+        setDbError("Network error while fetching saved scenarios.");
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void fetchInitialScenarios();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, []);
 
   function toggleSelect(id: string) {
     setSelectedIds((prev) => {
